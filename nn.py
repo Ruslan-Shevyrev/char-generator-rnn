@@ -12,8 +12,13 @@ import settings
 
 def get_model(address, type_input=settings.TRAINING_SOURCE_TYPE, debug=settings.DEBUG):
     if type_input == 'http':
-        r = requests.get(address)
-        text = r.text
+        response = requests.get(
+            address,
+            headers={'User-Agent': 'char-generator-rnn/1.0 (https://github.com/Ruslan-Shevyrev/char-generator-rnn)'},
+            timeout=30,
+        )
+        response.raise_for_status()
+        text = response.text
     elif type_input == 'file':
         with open(address, 'r', encoding='utf-8') as f:
             text = f.read()
@@ -23,6 +28,13 @@ def get_model(address, type_input=settings.TRAINING_SOURCE_TYPE, debug=settings.
 
     text = re.sub(r'[^А-я ]', ' ', text)  # заменяем все символы кроме кириллицы на пустые символы
     text = re.sub(r'\s+', ' ', text)  # заменяем множественные пробелы на один
+    text = text.strip()
+    if len(text) <= settings.CONTEXT_LENGTH:
+        raise ValueError(
+            f'Training source {address!r} has {len(text)} usable characters. '
+            f'At least {settings.CONTEXT_LENGTH + 1} are required.'
+        )
+
     if debug is True:
         print(text)
 
