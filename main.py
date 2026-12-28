@@ -1,10 +1,11 @@
-import nn
 import os
 
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
+import settings
 
-phrase = 'Россия'
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = settings.TF_LOG_LEVEL
 
-(tokenizer, model) = nn.get_model(address='https://ru.wikipedia.org/wiki/%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F')
-res = nn.build_phrase(phrase, tokenizer, model)
+import nn
+
+tokenizer, model = nn.get_model(address=settings.TRAINING_SOURCE)
+res = nn.build_phrase(settings.SEED_PHRASE, tokenizer, model)
 print(res)
