@@ -7,7 +7,7 @@
 ## Запуск
 
 ```sh
-python -m pip install tensorflow numpy matplotlib requests
+python -m pip install -r requirements.txt
 python main.py
 ```
 

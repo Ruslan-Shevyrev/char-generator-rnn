@@ -7,7 +7,7 @@ A Python script that trains a TensorFlow/Keras `SimpleRNN` on Russian text and e
 ## Run
 
 ```sh
-python -m pip install tensorflow numpy matplotlib requests
+python -m pip install -r requirements.txt
 python main.py
 ```
 
